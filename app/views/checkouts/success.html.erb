@@ -1,0 +1,37 @@
+<div class="max-w-xl mx-auto px-4 py-16 text-center">
+  <div class="inline-flex items-center justify-center w-16 h-16 bg-green-50 rounded-full text-green-600 mb-6">
+    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  </div>
+
+  <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl mb-2">Thank you!</h1>
+  <p class="text-lg text-gray-500 mb-8">Your payment was processed successfully.</p>
+
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 text-left mb-8">
+    <h3 class="text-sm font-bold tracking-wider text-gray-400 uppercase mb-4">Order Summary</h3>
+    
+    <div class="space-y-3 border-b border-gray-100 pb-4 mb-4 text-sm text-gray-600">
+      <div class="flex justify-between">
+        <span>Receipt Email</span>
+        <span class="font-semibold text-gray-900"><%= @customer_email || current_user.email %></span>
+      </div>
+      <% if @session_id.present? %>
+        <div class="flex justify-between">
+          <span>Stripe Transaction Ref</span>
+          <span class="font-mono text-xs text-gray-400 truncate max-w-[180px]"><%= @session_id.truncate(20) %></span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex justify-between items-center text-lg font-bold text-gray-900">
+      <span>Total Paid</span>
+      <span class="text-2xl font-black text-indigo-600"><%= number_to_currency(@amount_total || 0) %></span>
+    </div>
+  </div>
+
+  <div class="space-y-3 sm:space-y-0 sm:space-x-4 flex flex-col sm:flex-row justify-center">
+    <%= link_to "Continue Shopping", root_path, class: "inline-block w-full sm:w-auto bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 shadow-sm transition" %>
+    <a href="#" class="inline-block w-full sm:w-auto bg-gray-100 text-gray-700 font-medium px-6 py-3 rounded-xl hover:bg-gray-200 transition">View Purchase History</a>
+  </div>
+</div>
